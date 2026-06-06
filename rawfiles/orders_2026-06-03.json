@@ -1,0 +1,138 @@
+[
+  {
+    "order_id": "ORD-1011",
+    "order_ts": "2026-06-03T09:05:18Z",
+    "status": "CONFIRMED",
+    "payment_method": "CREDIT_CARD",
+    "currency": "CAD",
+    "channel": "MOBILE_APP",
+    "customer": {
+      "customer_id": "CUST-509",
+      "name": "Isabelle Roy",
+      "email": "isabelle.roy@example.com",
+      "city": "Montreal"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-TB-901",
+        "product_name": "Graphics Tablet",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 189.95
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-PN-012",
+        "product_name": "Stylus Pen",
+        "category": "Accessories",
+        "quantity": 2,
+        "unit_price": 49.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1012",
+    "order_ts": "2026-06-03T10:27:45Z",
+    "status": "CONFIRMED",
+    "payment_method": "PAYPAL",
+    "currency": "USD",
+    "channel": "WEB",
+    "customer": {
+      "customer_id": "CUST-510",
+      "name": "Jamal Carter",
+      "email": "jamal.carter@example.com",
+      "city": "San Francisco"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-MN-477",
+        "product_name": "27in 4K Monitor",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 419.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1013",
+    "order_ts": "2026-06-03T11:50:09Z",
+    "status": "PENDING",
+    "payment_method": "CREDIT_CARD",
+    "currency": "CAD",
+    "channel": "WEB",
+    "customer": {
+      "customer_id": "CUST-502",
+      "name": "Brandon Lee",
+      "email": "brandon.lee@example.com",
+      "city": "Vancouver"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-CB-088",
+        "product_name": "USB-C Cable 2m",
+        "category": "Accessories",
+        "quantity": "two",
+        "unit_price": 12.99
+      }
+    ]
+  },
+  {
+    "order_id": null,
+    "order_ts": "2026-06-03T13:14:36Z",
+    "status": "CONFIRMED",
+    "payment_method": "DEBIT_CARD",
+    "currency": "CAD",
+    "channel": "MOBILE_APP",
+    "customer": {
+      "customer_id": "CUST-511",
+      "name": "Keiko Tanaka",
+      "email": "keiko.tanaka@example.com",
+      "city": "Burnaby"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-ST-440",
+        "product_name": "Headphone Stand",
+        "category": "Accessories",
+        "quantity": 1,
+        "unit_price": 24.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1015",
+    "order_ts": "2026-06-03T17:41:58Z",
+    "status": "CONFIRMED",
+    "payment_method": "CREDIT_CARD",
+    "currency": "CAD",
+    "channel": "STORE",
+    "customer": {
+      "customer_id": "CUST-512",
+      "name": "Liam O'Brien",
+      "email": "liam.obrien@example.com",
+      "city": "Ottawa"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-DK-115",
+        "product_name": "Standing Desk Frame",
+        "category": "Furniture",
+        "quantity": 1,
+        "unit_price": 499.00
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-DL-220",
+        "product_name": "Standing Desk Lamp",
+        "category": "Furniture",
+        "quantity": 2,
+        "unit_price": 58.75
+      }
+    ]
+  }
+]

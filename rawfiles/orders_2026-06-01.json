@@ -1,0 +1,164 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "order_ts": "2026-06-01T08:15:22Z",
+    "status": "CONFIRMED",
+    "payment_method": "CREDIT_CARD",
+    "currency": "CAD",
+    "customer": {
+      "customer_id": "CUST-501",
+      "name": "Alice Tremblay",
+      "email": "alice.tremblay@example.com",
+      "city": "Victoria"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-KB-201",
+        "product_name": "Mechanical Keyboard",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 129.99
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-MS-105",
+        "product_name": "Wireless Mouse",
+        "category": "Electronics",
+        "quantity": 2,
+        "unit_price": 39.50
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1002",
+    "order_ts": "2026-06-01T09:42:10Z",
+    "status": "CONFIRMED",
+    "payment_method": "PAYPAL",
+    "currency": "CAD",
+    "customer": {
+      "customer_id": "CUST-502",
+      "name": "Brandon Lee",
+      "email": "brandon.lee@example.com",
+      "city": "Vancouver"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-CH-310",
+        "product_name": "Ergonomic Chair",
+        "category": "Furniture",
+        "quantity": 1,
+        "unit_price": 349.00
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1003",
+    "order_ts": "2026-06-01T11:05:47Z",
+    "status": "PENDING",
+    "payment_method": "CREDIT_CARD",
+    "currency": "USD",
+    "customer": {
+      "customer_id": "CUST-503",
+      "name": "Chitra Nair",
+      "email": "chitra.nair@example.com",
+      "city": "Seattle"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-MN-477",
+        "product_name": "27in 4K Monitor",
+        "category": "Electronics",
+        "quantity": 2,
+        "unit_price": 419.99
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-CB-088",
+        "product_name": "USB-C Cable 2m",
+        "category": "Accessories",
+        "quantity": 3,
+        "unit_price": 12.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1004",
+    "order_ts": "2026-06-01T13:30:01Z",
+    "status": "CONFIRMED",
+    "payment_method": "DEBIT_CARD",
+    "currency": "CAD",
+    "customer": {
+      "customer_id": "CUST-504",
+      "name": "Diego Alvarez",
+      "email": "diego.alvarez@example.com",
+      "city": "Toronto"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-DL-220",
+        "product_name": "Standing Desk Lamp",
+        "category": "Furniture",
+        "quantity": 1,
+        "unit_price": 58.75
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1005",
+    "order_ts": "2026-06-01T16:48:33Z",
+    "status": "CONFIRMED",
+    "payment_method": "CREDIT_CARD",
+    "currency": "CAD",
+    "customer": {
+      "customer_id": "CUST-501",
+      "name": "Alice Tremblay",
+      "email": "alice.tremblay@example.com",
+      "city": "Victoria"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-HD-655",
+        "product_name": "Noise Cancelling Headphones",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 279.00
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-ST-440",
+        "product_name": "Headphone Stand",
+        "category": "Accessories",
+        "quantity": 1,
+        "unit_price": 24.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1006",
+    "order_ts": "2026-06-01T18:12:54Z",
+    "status": "CANCELLED",
+    "payment_method": "PAYPAL",
+    "currency": "USD",
+    "customer": {
+      "customer_id": "CUST-505",
+      "name": "Emma Wilson",
+      "email": "emma.wilson@example.com",
+      "city": "Portland"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-TB-901",
+        "product_name": "Graphics Tablet",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 189.95
+      }
+    ]
+  }
+]

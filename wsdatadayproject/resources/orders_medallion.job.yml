@@ -1,0 +1,42 @@
+# Orders medallion ETL: bronze -> silver -> gold on serverless compute.
+#
+# The file-arrival trigger "listens" to the Blob landing container (${var.landing_path},
+# which must be covered by a UC External Location — see src/notebooks/00_setup.ipynb).
+# In the dev target (mode: development) triggers deploy PAUSED — for demos, run manually
+# or unpause in the Jobs UI.
+
+resources:
+  jobs:
+    orders_medallion_etl:
+      name: orders_medallion_etl
+
+      trigger:
+        pause_status: UNPAUSED  # explicit value overrides dev-mode's auto-pause
+        file_arrival:
+          url: ${var.landing_path}
+
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: landing_path
+          default: ${var.landing_path}
+
+      tasks:
+        - task_key: bronze_ingest
+          notebook_task:
+            notebook_path: ../src/notebooks/01_bronze_ingest.ipynb
+          # Schema evolution mode addNewColumns intentionally fails the stream once when a
+          # new source column appears; the retry picks up the evolved schema and succeeds.
+          max_retries: 2
+
+        - task_key: silver_transform
+          depends_on:
+            - task_key: bronze_ingest
+          notebook_task:
+            notebook_path: ../src/notebooks/02_silver_transform.ipynb
+
+        - task_key: gold_aggregate
+          depends_on:
+            - task_key: silver_transform
+          notebook_task:
+            notebook_path: ../src/notebooks/03_gold_aggregate.ipynb

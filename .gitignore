@@ -1,0 +1,11 @@
+.databricks/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info
+.claude/settings.local.json
+*/.vscode/*
+.vscode/*
