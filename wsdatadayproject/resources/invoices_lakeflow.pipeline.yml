@@ -1,0 +1,34 @@
+# Invoices Lakeflow Declarative Pipeline: JPG invoices -> bronze -> silver -> gold
+# inside catalog ${var.invoice_catalog} (bronze/silver/gold are schemas, auto-created
+# by the pipeline on first update).
+#
+# One-time prerequisites (mirrors the orders setup):
+#   1. UC External Location covering abfss://invoices@storagevicdataday.dfs.core.windows.net/
+#      (reuse the existing Access Connector / Storage Credential, add a new External Location).
+#   2. Create the catalog 'invoicecatalog' in the Catalog Explorer UI — this workspace uses
+#      Default Storage, so CREATE CATALOG via SQL/API is rejected, and the catalog must exist
+#      at deploy time (same reason the template sample pipeline was disabled).
+#
+# Silver uses ai_parse_document (needs serverless environment version 3+) and ai_query
+# against ${var.invoice_extraction_endpoint}.
+
+resources:
+  pipelines:
+    invoices_lakeflow:
+      name: invoices_lakeflow
+      catalog: ${var.invoice_catalog}
+      schema: bronze  # default schema; tables use fully qualified names to hit bronze/silver/gold
+      serverless: true
+      root_path: "../src/invoices_pipeline"
+
+      libraries:
+        - glob:
+            include: ../src/invoices_pipeline/transformations/**
+
+      configuration:
+        invoice_catalog: ${var.invoice_catalog}
+        invoice_landing_path: ${var.invoice_landing_path}
+        invoice_extraction_endpoint: ${var.invoice_extraction_endpoint}
+
+      environment:
+        environment_version: "3"  # ai_parse_document requires serverless env version 3+

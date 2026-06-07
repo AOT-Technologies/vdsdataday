@@ -1,0 +1,18 @@
+# Invoices pipeline refresh job: a file-arrival trigger on the invoices Blob container
+# (${var.invoice_landing_path}, must be covered by a UC External Location) that kicks
+# off the invoices_lakeflow declarative pipeline whenever a new JPG lands.
+
+resources:
+  jobs:
+    invoices_lakeflow_refresh:
+      name: invoices_lakeflow_refresh
+
+      trigger:
+        pause_status: UNPAUSED  # explicit value overrides dev-mode's auto-pause
+        file_arrival:
+          url: ${var.invoice_landing_path}
+
+      tasks:
+        - task_key: refresh_invoices_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.invoices_lakeflow.id}

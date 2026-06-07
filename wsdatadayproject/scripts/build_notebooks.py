@@ -221,6 +221,145 @@ for schema in ("bronze", "silver", "gold"):
 
 
 # ---------------------------------------------------------------------------
+# 00_invoice_setup — preflight checks for the invoices Lakeflow pipeline
+# ---------------------------------------------------------------------------
+
+INVOICE_SETUP_CELLS = [
+    md(
+        """
+# 00 — Invoices: preflight checks
+
+The invoices **Lakeflow Declarative Pipeline** needs far less setup than the orders job:
+
+| Artifact | Orders (job) | Invoices (declarative pipeline) |
+|----------|--------------|---------------------------------|
+| Schemas (bronze/silver/gold) | created by `00_setup` | **auto-created** by the pipeline on first update |
+| Tables | pre-created (MERGE targets) | **declared in pipeline code** — the pipeline creates and owns them |
+| Checkpoints volume | created by `00_setup` | **not needed** — streaming state is pipeline-managed |
+
+> Do **not** pre-create the pipeline's tables here — declarative tables must be created and
+> owned by the pipeline; a pre-existing table with the same name makes the update fail.
+
+What still has to exist beforehand (and what this notebook verifies):
+
+1. catalog `invoicecatalog` (UI-only on Default Storage)
+2. a UC External Location covering the invoices Blob container
+3. `ai_parse_document` available in this workspace/region
+4. the `ai_query` foundation-model endpoint
+
+Safe to re-run at any time.
+"""
+    ),
+    md(
+        """
+## One-time environment prerequisites (manual, before first run)
+
+Mirror of the orders setup, for the **invoices** container:
+
+1. Reuse the existing **Access Connector** / **Storage Credential** for storage account `storagevicdataday`.
+2. **External Location** — *Catalog → External Data → External Locations → Create location* with URL
+   `abfss://invoices@storagevicdataday.dfs.core.windows.net/` using that credential.
+   Grant `READ FILES` to the users/groups running the demo.
+3. **Catalog** — *Catalog → Create catalog → name: `invoicecatalog` → Default Storage*
+   (`CREATE CATALOG` via SQL/API is rejected in this workspace).
+"""
+    ),
+    code(
+        """
+dbutils.widgets.text("catalog", "invoicecatalog")
+dbutils.widgets.text("landing_path", "abfss://invoices@storagevicdataday.dfs.core.windows.net/")
+dbutils.widgets.text("extraction_endpoint", "databricks-claude-sonnet-4-5")
+
+catalog = dbutils.widgets.get("catalog")
+landing_path = dbutils.widgets.get("landing_path")
+extraction_endpoint = dbutils.widgets.get("extraction_endpoint")
+assert catalog and landing_path and extraction_endpoint, "all widgets/job parameters must be set"
+print(f"Catalog:  {catalog}\\nLanding:  {landing_path}\\nEndpoint: {extraction_endpoint}")
+"""
+    ),
+    md("## 1. Catalog exists"),
+    code(
+        """
+if spark.sql(f"SHOW CATALOGS LIKE '{catalog}'").count() == 0:
+    raise RuntimeError(
+        f"Catalog '{catalog}' does not exist and cannot be created via SQL in a Default Storage "
+        f"workspace. Create it once in the UI (Catalog -> Create catalog -> name: {catalog} -> "
+        "Default Storage), then re-run this notebook."
+    )
+print(f"Catalog {catalog} exists.")
+"""
+    ),
+    md(
+        """
+## 2. Layer schemas (optional pre-create)
+
+The pipeline auto-creates these on first update; creating them here just verifies the
+`CREATE SCHEMA` privilege and makes the empty layers visible in Catalog Explorer for the demo.
+"""
+    ),
+    code(
+        """
+schema_comments = {
+    "bronze": "Raw invoice images (binary) as landed by Auto Loader",
+    "silver": "Parsed (ai_parse_document) and extracted (ai_query) invoice data",
+    "gold": "Invoice aggregates, built from silver only",
+}
+for schema, comment in schema_comments.items():
+    spark.sql(f"CREATE SCHEMA IF NOT EXISTS {catalog}.{schema} COMMENT '{comment}'")
+display(spark.sql(f"SHOW SCHEMAS IN {catalog}"))
+"""
+    ),
+    md("## 3. External Location readable"),
+    code(
+        """
+try:
+    files = dbutils.fs.ls(landing_path)
+except Exception as ls_error:
+    raise RuntimeError(
+        f"Cannot list {landing_path} — create/grant the UC External Location for the invoices "
+        "container (see prerequisites above)."
+    ) from ls_error
+
+jpgs = [f for f in files if f.name.lower().endswith((".jpg", ".jpeg"))]
+print(f"{len(files)} object(s) in landing path, {len(jpgs)} JPG invoice(s):")
+for f in jpgs:
+    print(f"  {f.name}  ({f.size} bytes)")
+"""
+    ),
+    md("## 4. AI functions available"),
+    code(
+        """
+try:
+    spark.sql("DESCRIBE FUNCTION ai_parse_document")
+    print("ai_parse_document is available.")
+except Exception as fn_error:
+    raise RuntimeError(
+        "ai_parse_document is not available on this compute/region — check the regional "
+        "availability table in the Databricks docs before running the pipeline."
+    ) from fn_error
+
+smoke = spark.sql(
+    f"SELECT ai_query('{extraction_endpoint}', 'Reply with exactly: OK') AS answer"
+).first()["answer"]
+print(f"ai_query('{extraction_endpoint}') answered: {smoke}")
+"""
+    ),
+    md(
+        """
+## Done
+
+Deploy and run the pipeline (schemas' tables appear after the first update):
+
+```sh
+databricks bundle deploy -t dev
+databricks bundle run -t dev invoices_lakeflow
+```
+"""
+    ),
+]
+
+
+# ---------------------------------------------------------------------------
 # 01_bronze_ingest — Auto Loader from the landing container into bronze
 # ---------------------------------------------------------------------------
 
@@ -415,6 +554,7 @@ display(spark.table(f"{catalog}.gold.customer_summary").orderBy("lifetime_spend"
 
 NOTEBOOKS = {
     "00_setup.ipynb": SETUP_CELLS,
+    "00_invoice_setup.ipynb": INVOICE_SETUP_CELLS,
     "01_bronze_ingest.ipynb": BRONZE_CELLS,
     "02_silver_transform.ipynb": SILVER_CELLS,
     "03_gold_aggregate.ipynb": GOLD_CELLS,

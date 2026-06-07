@@ -21,6 +21,15 @@ variables:
   landing_path:
     description: Azure Blob landing location (UC external location) watched for new JSON order files
     default: abfss://orders@storagevicdataday.dfs.core.windows.net/
+  invoice_catalog:
+    description: Catalog for the invoices Lakeflow pipeline (must be created in the UI — Default Storage workspace)
+    default: invoicecatalog
+  invoice_landing_path:
+    description: Azure Blob landing location (UC external location) watched for new JPG invoice files
+    default: abfss://invoices@storagevicdataday.dfs.core.windows.net/
+  invoice_extraction_endpoint:
+    description: Foundation Model endpoint used by ai_query to extract structured fields from parsed invoices
+    default: databricks-claude-sonnet-4-5
 
 targets:
   dev:
