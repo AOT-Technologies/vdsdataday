@@ -37,6 +37,17 @@ Bundle variables (`databricks.yml`): `catalog`, `schema`, `landing_path`. Never 
 - `orders_2026-06-02.json` re-sends `ORD-1003` with status changed → bronze append vs. silver dedupe/MERGE demo.
 - `orders_2026-06-03.json` adds a new `channel` field (schema evolution) plus a `"quantity": "two"` record and a null `order_id` (rescued-data → quarantine demo).
 
+### Invoices Lakeflow pipeline (second demo, separate catalog)
+
+`resources/invoices_lakeflow.pipeline.yml` defines `invoices_lakeflow`, a **Lakeflow Declarative Pipeline** (serverless) over JPG invoice images from the `invoices` Blob container (`${var.invoice_landing_path}`), publishing to catalog `invoicecatalog` (`${var.invoice_catalog}`) across bronze/silver/gold schemas via fully-qualified table names (schemas auto-create on first update; the **catalog must exist at deploy time** — UI-only, see Default Storage note below). Sample images live in `rawinvoices/`.
+
+- Source: `src/invoices_pipeline/transformations/` (current `from pyspark import pipelines as dp` API, not legacy `dlt`).
+- Flow: Auto Loader `binaryFile` → `bronze.invoices_raw` → `silver.invoices_parsed` (`ai_parse_document` v2.0, needs serverless env version 3+) → `silver.invoices` (`ai_query` structured output against `${var.invoice_extraction_endpoint}`, expectations drop rows with null `invoice_number`) → `silver.invoice_items` (MV, explode) → `gold.seller_invoice_summary`, `gold.monthly_invoice_totals`.
+- Both AI steps are **streaming tables** so each image is sent to the model exactly once; gold/items are materialized views (no AI cost on refresh).
+- `resources/invoices_lakeflow_refresh.job.yml`: file-arrival trigger on the invoices container running a `pipeline_task`.
+- Prereq: a UC External Location covering the invoices container (reuse the existing Access Connector/Storage Credential).
+- `src/notebooks/00_invoice_setup.ipynb` is a manual **preflight check** (catalog exists, external location readable, `ai_parse_document`/`ai_query` available, pre-creates the layer schemas). It must NOT pre-create the pipeline's tables — declarative tables are created and owned by the pipeline.
+
 ### One-time environment prerequisites
 
 UC External Location covering the Blob landing container (Access Connector + Storage Credential — manual steps documented in `src/notebooks/00_setup.ipynb`), then run the `00_setup` notebook to create the bronze/silver/gold schemas and the `bronze.checkpoints` volume.

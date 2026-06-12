@@ -1,0 +1,178 @@
+[
+  {
+    "order_id": "ORD-1017",
+    "order_ts": "2026-06-05T08:02:33Z",
+    "status": "CONFIRMED",
+    "payment_method": "PAYPAL",
+    "currency": "USD",
+    "channel": "WEB",
+    "customer": {
+      "customer_id": "CUST-503",
+      "name": "Chitra Nair",
+      "email": "chitra.nair@example.com",
+      "city": "Seattle"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-WC-512",
+        "product_name": "4K Webcam",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 149.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1020",
+    "order_ts": "2026-06-05T09:18:46Z",
+    "status": "CONFIRMED",
+    "payment_method": "CREDIT_CARD",
+    "currency": "CAD",
+    "channel": "MOBILE_APP",
+    "customer": {
+      "customer_id": "CUST-508",
+      "name": "Henrik Olsen",
+      "email": "henrik.olsen@example.com",
+      "city": "Victoria"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-PN-012",
+        "product_name": "Stylus Pen",
+        "category": "Accessories",
+        "quantity": 1,
+        "unit_price": 49.99
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-TB-901",
+        "product_name": "Graphics Tablet",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 189.95
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1021",
+    "order_ts": "2026-06-05T11:34:12Z",
+    "status": "CONFIRMED",
+    "payment_method": "BANK_TRANSFER",
+    "currency": "CAD",
+    "channel": "WEB",
+    "customer": {
+      "customer_id": "CUST-515",
+      "name": "Olivia Martin",
+      "email": "olivia.martin@example.com",
+      "city": "Halifax"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-CH-310",
+        "product_name": "Ergonomic Chair",
+        "category": "Furniture",
+        "quantity": 1,
+        "unit_price": 349.00
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-PD-330",
+        "product_name": "Desk Pad XL",
+        "category": "Accessories",
+        "quantity": 2,
+        "unit_price": 29.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1022",
+    "order_ts": "2026-06-05T14:09:57Z",
+    "status": "PENDING",
+    "payment_method": "DEBIT_CARD",
+    "currency": "USD",
+    "channel": "STORE",
+    "customer": {
+      "customer_id": "CUST-516",
+      "name": "Pedro Santos",
+      "email": "pedro.santos@example.com",
+      "city": "Spokane"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-MN-477",
+        "product_name": "27in 4K Monitor",
+        "category": "Electronics",
+        "quantity": 2,
+        "unit_price": 419.99
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-CB-088",
+        "product_name": "USB-C Cable 2m",
+        "category": "Accessories",
+        "quantity": 2,
+        "unit_price": 12.99
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1023",
+    "order_ts": "2026-06-05T16:55:21Z",
+    "status": "CANCELLED",
+    "payment_method": "CREDIT_CARD",
+    "currency": "CAD",
+    "channel": "MOBILE_APP",
+    "customer": {
+      "customer_id": "CUST-513",
+      "name": "Maya Singh",
+      "email": "maya.singh@example.com",
+      "city": "Edmonton"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-HD-655",
+        "product_name": "Noise Cancelling Headphones",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 279.00
+      }
+    ]
+  },
+  {
+    "order_id": "ORD-1024",
+    "order_ts": "2026-06-05T19:21:08Z",
+    "status": "CONFIRMED",
+    "payment_method": "PAYPAL",
+    "currency": "CAD",
+    "channel": "WEB",
+    "customer": {
+      "customer_id": "CUST-504",
+      "name": "Diego Alvarez",
+      "email": "diego.alvarez@example.com",
+      "city": "Toronto"
+    },
+    "items": [
+      {
+        "item_id": "ITM-1",
+        "sku": "SKU-KB-201",
+        "product_name": "Mechanical Keyboard",
+        "category": "Electronics",
+        "quantity": 1,
+        "unit_price": 129.99
+      },
+      {
+        "item_id": "ITM-2",
+        "sku": "SKU-DL-220",
+        "product_name": "Standing Desk Lamp",
+        "category": "Furniture",
+        "quantity": 1,
+        "unit_price": 58.75
+      }
+    ]
+  }
+]
